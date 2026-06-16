@@ -1,0 +1,693 @@
+/* Seleciona todos os elementos da página */
+* {
+    /* Remove a margem padrão */
+    margin: 0;
+    /* Remove o espaçamento interno padrão */
+    padding: 0;
+    /* Faz com que bordas e preenchimentos não aumentem o tamanho do elemento */
+    box-sizing: border-box;
+    /* Define o conjunto de fontes de texto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Configurações do corpo da página */
+body {
+    /* Cria um fundo em gradiente inclinado com as cores do tema */
+    background: linear-gradient(-45deg, #0b192c, #1e88e5, #071e1d, #38b2ac, #15304b);
+    /* Aumenta o tamanho do fundo para que ele possa se movimentar */
+    background-size: 400% 400%;
+    /* Aplica a animação que move o gradiente continuamente */
+    animation: efeitoGradiente 15s ease infinite;
+    /* Define a cor padrão dos textos como branco */
+    color: #ffffff;
+    /* Esconde qualquer barra de rolagem horizontal */
+    overflow-x: hidden;
+    /* Força a altura mínima para cobrir toda a tela visível */
+    min-height: 100vh;
+}
+
+/* Cria a animação que altera a posição do gradiente de fundo */
+@keyframes efeitoGradiente {
+    /* Define a posição inicial do gradiente */
+    0% { background-position: 0% 50%; }
+    /* Move o gradiente até o meio do tempo da animação */
+    50% { background-position: 100% 50%; }
+    /* Retorna o gradiente para a posição inicial */
+    100% { background-position: 0% 50%; }
+}
+
+/* Configura a barra de menu superior */
+.hotbar {
+    /* Define a cor de fundo escura com 60% de opacidade */
+    background-color: rgba(11, 25, 44, 0.6); 
+    /* Aplica um efeito de desfoque estilo vidro no fundo */
+    backdrop-filter: blur(12px);
+    /* Garante o funcionamento do efeito de desfoque no navegador Safari */
+    -webkit-backdrop-filter: blur(12px);
+    /* Faz o menu ocupar toda a largura da tela */
+    width: 100%;
+    /* Fixa o menu no topo da tela durante a rolagem */
+    position: fixed;
+    /* Alinha o menu no limite superior */
+    top: 0;
+    /* Alinha o menu no limite esquerdo */
+    left: 0;
+    /* Adiciona preenchimento interno em cima e embaixo */
+    padding: 20px 0;
+    /* Adiciona uma sombra suave abaixo do menu */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    /* Mantém o menu na camada acima de outros elementos */
+    z-index: 1000;
+    /* Adiciona uma linha fina transparente na parte inferior do menu */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Configura a tabela que organiza os links do menu */
+.hotbar table {
+    /* Centraliza a tabela horizontalmente na tela */
+    margin: 0 auto;
+    /* Junta as bordas das células para eliminar espaços vazios */
+    border-collapse: collapse;
+}
+
+/* Configura os itens de cabeçalho da tabela do menu */
+.hotbar th {
+    /* Adiciona espaçamento nas laterais de cada link */
+    padding: 0 25px;
+}
+
+/* Configura os links de texto dentro do menu */
+.hotbar a {
+    /* Define a cor do texto como branco semi-transparente */
+    color: rgba(255, 255, 255, 0.8);
+    /* Remove o sublinhado padrão dos links */
+    text-decoration: none;
+    /* Define o tamanho da fonte */
+    font-size: 14px;
+    /* Deixa o texto em negrito */
+    font-weight: 700;
+    /* Aumenta o espaço entre as letras */
+    letter-spacing: 2px;
+    /* Transforma todas as letras em maiúsculas */
+    text-transform: uppercase;
+    /* Aplica suavidade nas transições visuais (efeito hover) */
+    transition: all 0.3s ease;
+}
+
+/* Configura a seção principal da página */
+.home {
+    /* Restringe a largura máxima da seção */
+    max-width: 1200px;
+    /* Centraliza a seção horizontalmente */
+    margin: 0 auto;
+    /* Define os espaçamentos internos para isolar o menu fixo */
+    padding: 160px 20px 60px 20px;
+    /* Centraliza os textos alinhados internamente */
+    text-align: center;
+    /* Ativa o modo Flexbox para alinhar os elementos */
+    display: flex;
+    /* Organiza os elementos verticalmente em formato de coluna */
+    flex-direction: column;
+    /* Centraliza os elementos na horizontal */
+    align-items: center;
+    /* Centraliza os elementos na vertical */
+    justify-content: center;
+    /* Define a altura mínima baseada na tela */
+    min-height: 90vh;
+    /* Cria a profundidade de perspectiva necessária para o efeito 3D */
+    perspective: 1200px; 
+}
+
+/* Configura o título principal */
+.home h1 {
+    /* Define o tamanho do título */
+    font-size: 4.5rem;
+    /* Define o peso máximo do negrito */
+    font-weight: 900;
+    /* Aproxima levemente as letras do título */
+    letter-spacing: -2px;
+    /* Define o espaçamento abaixo do título */
+    margin-bottom: 30px;
+    /* Cria um fundo em gradiente para o texto */
+    background: linear-gradient(135deg, #ffffff 40%, #38b2ac 100%);
+    /* Restringe o fundo gradiente para o formato das letras */
+    -webkit-background-clip: text;
+    /* Torna a cor interna do texto transparente para exibir o gradiente */
+    -webkit-text-fill-color: transparent;
+    /* Aplica um efeito de sombra projetada no contorno do texto */
+    filter: drop-shadow(0px 4px 10px rgba(56, 178, 172, 0.3));
+}
+
+/* Configura a imagem da logo */
+.home img {
+    /* Define o comportamento da imagem em bloco */
+    display: block;
+    /* Limita a largura máxima da imagem */
+    max-width: 220px;
+    /* Ajusta a altura proporcionalmente de forma automática */
+    height: auto;
+    /* Centraliza e define uma margem na parte inferior */
+    margin: 0 auto 55px auto;
+    /* Aplica um brilho e sombra ao redor do contorno da imagem */
+    filter: drop-shadow(0px 15px 30px rgba(56, 178, 172, 0.4));
+    /* Preserva o ambiente 3D para as rotações do elemento */
+    transform-style: preserve-3d;
+    /* Informa ao navegador que o elemento mudará sua transformação constantemente */
+    will-change: transform; 
+    /* Ativa a animação de rotação contínua e linear */
+    animation: girarLogoEspacial 12s linear infinite;
+}
+
+/* Cria a animação de rotação espacial em 3D da imagem */
+@keyframes girarLogoEspacial {
+    /* Estado inicial sem elevação e sem rotação */
+    0% { transform: translateY(0px) rotate3d(0, 0, 0, 0deg); }
+    /* Metade do tempo: eleva 15px e rotaciona 180 graus nos eixos X e Y */
+    50% { transform: translateY(-15px) rotate3d(1, 1, 0, 180deg); }
+    /* Estado final: retorna à altura inicial e completa o ciclo em 360 graus */
+    100% { transform: translateY(0px) rotate3d(1, 1, 0, 360deg); }
+}
+
+/* Configura o parágrafo que interage com o mouse */
+.p-interativo {
+    /* Define o tamanho da fonte */
+    font-size: 1.25rem;
+    /* Define o peso do negrito */
+    font-weight: 800;
+    /* Define o espaçamento inicial das letras */
+    letter-spacing: 5px;
+    /* Exibe o texto em letras maiúsculas */
+    text-transform: uppercase;
+    /* Define a cor padrão do texto em branco suave */
+    color: rgba(255, 255, 255, 0.85);
+    /* Mantém a seta padrão do mouse sobre o parágrafo */
+    cursor: default;
+    /* Bloqueia a seleção ou realce azul de texto pelo usuário */
+    user-select: none;
+    /* Adiciona preenchimento interno ao redor do elemento */
+    padding: 20px;
+    /* Define o comportamento do elemento em bloco */
+    display: block;
+    /* Limita a largura do parágrafo */
+    max-width: 800px;
+    /* Centraliza o bloco na horizontal */
+    margin: 0 auto;
+}
+
+/* Configura os caracteres individuais criados pelo script JavaScript */
+.p-interativo span {
+    /* Permite que cada letra se mova de forma independente na tela */
+    display: inline-block;
+    /* Informa que a transformação e a cor mudarão dinamicamente */
+    will-change: transform, color;
+    /* Define as propriedades de transição com efeito amortecido de mola */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                color 0.3s ease, 
+                text-shadow 0.3s ease;
+}
+
+/* Configura o comportamento do link do menu ao receber o mouse */
+.hotbar a:hover {
+    /* Altera a cor do texto para o verde-água do tema */
+    color: #38b2ac; 
+    /* Adiciona um efeito de brilho neon no texto */
+    text-shadow: 0 0 10px rgba(56, 178, 172, 0.8);
+}
+
+/* Configura a borda inicial invisível para o link Home */
+.home-hotbar a {
+    /* Adiciona uma linha de base transparente para evitar solavancos na tela */
+    border-bottom: 2px solid transparent;
+}
+
+/* Configura a interação específica no link Home ao receber o mouse */
+.home-hotbar a:hover {
+    /* Torna a linha inferior visível com a cor verde-água */
+    border-bottom: 2px solid #38b2ac;
+    /* Afasta o texto em 6 pixels em relação à linha criada */
+    padding-bottom: 6px;
+}
+
+/* SISTEMA DE TRANSIÇÃO ENTRE SEÇÕES (TELAS)*/
+
+/* Container que gerencia a transição de páginas */
+.page-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Base de cada seção para a transição */
+.section-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    /* Efeito de zoom out + fade original */
+    transform: scale(0.85);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+}
+
+/* Estado ativo: Seção visível na tela */
+.section-page.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 10;
+}
+
+   /*ESTILIZAÇÃO DO CARROSSEL EXPANDIDO (SOBRE NÓS)*/
+
+
+.sobre {
+    max-width: 1400px; /* Aumentado para dar mais respiro */
+    margin: 0 auto;
+    padding: 120px 40px 60px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sobre h1 {
+    font-size: 3.8rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #ffffff 40%, #38b2ac 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 4px 10px rgba(56, 178, 172, 0.3));
+}
+
+/* Container do Carrossel - AGORA MUITO MAIOR */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px; /* Aumentado de 850px para 1100px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 25, 44, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px; /* Bordas um pouco mais arredondadas para o tamanho */
+    padding: 50px; /* Mais espaçamento interno */
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* Área que esconde os slides inativos */
+.carousel-track-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: 550px; /* Aumentado de 450px para 550px para dar destaque */
+}
+
+/* Configurações de cada Slide */
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Slide Atual Ativo */
+.carousel-slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* Imagens grandes dentro do carrossel */
+.carousel-slide img {
+    max-width: 100%;
+    height: auto;
+    max-height: 380px; /* Aumentado de 280px para 380px */
+    object-fit: contain;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    filter: drop-shadow(0px 15px 35px rgba(56, 178, 172, 0.4));
+}
+
+/* Textos H2 internos dos slides */
+.carousel-slide h2 {
+    font-size: 1.8rem; /* Texto maior para acompanhar o tamanho */
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.95);
+    padding: 0 40px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Botões do Carrossel (Estilo Glassmorphism Neon) */
+.carousel-btn {
+    position: absolute;
+    z-index: 15;
+    background: rgba(56, 178, 172, 0.1);
+    border: 1px solid rgba(56, 178, 172, 0.4);
+    color: #ffffff;
+    font-size: 28px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: rgba(56, 178, 172, 0.4);
+    box-shadow: 0 0 20px rgba(56, 178, 172, 0.7);
+    transform: scale(1.1);
+}
+
+.prev-btn { left: -30px; }
+.next-btn { right: -30px; }
+
+/* Responsividade Adaptada */
+@media (max-width: 1024px) {
+    .carousel-container { max-width: 90%; }
+    .carousel-track { height: 480px; }
+    .carousel-slide img { max-height: 300px; }
+    .carousel-slide h2 { font-size: 1.4rem; }
+}
+
+@media (max-width: 768px) {
+    .home h1 { font-size: 2.8rem; }
+    .sobre { padding: 120px 20px 40px 20px; }
+    .sobre h1 { font-size: 2.5rem; }
+    .carousel-container { padding: 30px 15px; }
+    .carousel-track { height: 400px; }
+    .carousel-slide img { max-height: 240px; }
+    .carousel-slide h2 { font-size: 1.1rem; padding: 0 10px; }
+    .carousel-btn { width: 45px; height: 45px; font-size: 20px; }
+    .prev-btn { left: -15px; }
+    .next-btn { right: -15px; }
+}
+
+/*FEEDBACK*/
+
+
+   /* ultilização de IA nessa parte*/
+
+.feedback {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 30px 60px;
+    text-align: center;
+}
+
+.feedback h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 40%,
+        #38b2ac 100%
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(
+        0 4px 10px rgba(56,178,172,.3)
+    );
+}
+
+/* FORMULÁRIO */
+
+#feedbackForm {
+    max-width: 800px;
+    margin: 0 auto 50px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 35px;
+
+    background: rgba(11,25,44,.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 25px;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+}
+
+#feedbackForm input,
+#feedbackForm textarea {
+    background: rgba(255,255,255,.05);
+
+    border: 1px solid rgba(56,178,172,.25);
+
+    border-radius: 15px;
+
+    padding: 15px 20px;
+
+    color: white;
+
+    font-size: 1rem;
+
+    outline: none;
+
+    transition: .3s ease;
+}
+
+#feedbackForm input::placeholder,
+#feedbackForm textarea::placeholder {
+    color: rgba(255,255,255,.55);
+}
+
+#feedbackForm input:focus,
+#feedbackForm textarea:focus {
+    border-color: #38b2ac;
+
+    box-shadow:
+        0 0 15px rgba(56,178,172,.35);
+}
+
+#feedbackForm textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+/* BOTÃO */
+
+#feedbackForm button {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #1e88e5,
+        #38b2ac
+    );
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+#feedbackForm button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(56,178,172,.6),
+        0 0 40px rgba(56,178,172,.3);
+}
+
+/* LISTA DE FEEDBACKS */
+
+#feedbacks {
+    display: grid;
+    gap: 25px;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+}
+
+.feedback-card {
+    background: rgba(11,25,44,.45);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    text-align: left;
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+.feedback-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(56,178,172,.5);
+
+    box-shadow:
+        0 0 20px rgba(56,178,172,.2),
+        0 20px 40px rgba(0,0,0,.4);
+}
+
+.feedback-card h3 {
+    color: #38b2ac;
+
+    font-size: 1.2rem;
+
+    margin-bottom: 10px;
+
+    font-weight: 800;
+}
+
+.feedback-card .email {
+    color: rgba(255,255,255,.55);
+
+    font-size: .85rem;
+
+    margin-bottom: 15px;
+}
+
+.feedback-card p {
+    color: rgba(255,255,255,.9);
+
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DA SEÇÃO CHECKLIST (CENTRALIZAÇÃO ABSOLUTA NO MEIO DA TELA)
+   ========================================================================== */
+
+/* Força a seção a ocupar a tela inteira como uma camada fixa */
+.LOGIN-PAGE.active {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 1000 !important; /* Fica acima de qualquer outro conteúdo */
+    box-sizing: border-box;
+    display: block !important; /* Mudamos para bloco para o posicionamento absoluto do card funcionar */
+}
+
+/* O box do checklist - Forçado para o centro exato da tela */
+.checklist {
+    width: 90%;
+    max-width: 750px;
+    padding: 60px 40px;
+    background: rgba(11, 25, 44, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    
+    /* Organização interna do H1 e Botão */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    /* O SEGREDO DA CENTRALIZAÇÃO DA TELA: */
+    position: absolute !important;
+    top: 50% !important;   /* Move o topo do card para a metade da tela */
+    left: 50% !important;  /* Move a esquerda do card para a metade da tela */
+    transform: translate(-50%, -50%) !important; /* Move o card de volta metade do seu próprio tamanho, alinhando o centro real */
+}
+
+/* Título com o seu efeito de gradiente original */
+.checklist h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 0; 
+    padding: 0;
+    background: linear-gradient(135deg, #ffffff 40%, #38b2ac 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 4px 10px rgba(56, 178, 172, 0.3));
+    line-height: 1.2;
+}
+
+/* Link estruturado */
+.checklist a {
+    display: inline-block;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Botão de INICIAR */
+.checklist button {
+    border: none;
+    background: linear-gradient(135deg, #1e88e5, #38b2ac);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 18px 60px;
+    border-radius: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(56, 178, 172, 0.2);
+}
+
+/* Efeito Hover do botão */
+.checklist button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(56, 178, 172, 0.6), 
+                0 0 50px rgba(56, 178, 172, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .checklist h1 { font-size: 2.2rem; }
+    .checklist { padding: 40px 20px; gap: 25px; }
+    .checklist button { width: 100%; padding: 15px; font-size: 1rem; }
+}

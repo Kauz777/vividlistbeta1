@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN VIVIDLIST</title>
+    <link rel="stylesheet" href="./css/login.css">
+    
+    <script 
+        async 
+        src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js" 
+        data-clerk-publishable-key="pk_test_Y2xlcmsudml2aWRsaXN0LmFjY291bnRzLmRldiQ">
+    </script>
+</head>
+<body>
+
+    <button id="themeToggle" class="theme-toggle-btn" aria-label="Alternar Tema">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+    </button>
+    
+    <div class="login" id="login">
+        <div id="clerk-login-interface"></div>
+    </div>
+
+    <script src="./javascript/login.js"></script>
+</body>
+</html>
